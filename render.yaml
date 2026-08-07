@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: n8n
+    runtime: docker
+
+    plan: free
+
+    dockerfilePath: ./Dockerfile
+
+    envVars:
+      - key: N8N_HOST
+        fromService:
+          type: web
+          name: n8n
+          property: host
+
+      - key: N8N_PROTOCOL
+        value: https
+
+      - key: N8N_PORT
+        value: "5678"
+
+      - key: WEBHOOK_URL
+        sync: false
+
+      - key: GENERIC_TIMEZONE
+        value: Asia/Jakarta
+
+      - key: TZ
+        value: Asia/Jakarta
